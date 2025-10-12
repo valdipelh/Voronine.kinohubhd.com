@@ -1,0 +1,128 @@
+---
+---
+
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a href="/" class="logo-link">
+          <h1>
+            <span class="logo-icon">🐦‍⬛</span>
+            Voronine.ru
+          </h1>
+        </a>
+        <p class="tagline">Репозиторий субтитров</p>
+      </div>
+      <nav class="nav">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/about" class="nav-link">О проекте</a>
+        <a href="/contacts" class="nav-link">Контакты</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+  }
+
+  .logo h1 {
+    display: flex;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 4px;
+  }
+
+  .logo-link {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.2s ease;
+  }
+
+  .logo-link:hover {
+    opacity: 0.8;
+  }
+
+  .logo-icon {
+    margin-right: 12px;
+    font-size: 32px;
+  }
+
+  .tagline {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-left: 44px;
+  }
+
+  .nav {
+    display: flex;
+    gap: 32px;
+  }
+
+  .nav-link {
+    color: #cbd5e1;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-link:hover {
+    color: #f97316;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #f97316;
+    transition: width 0.2s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .header-content {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .nav {
+      gap: 24px;
+    }
+
+    .logo h1 {
+      font-size: 24px;
+    }
+
+    .tagline {
+      margin-left: 36px;
+    }
+  }
+</style>

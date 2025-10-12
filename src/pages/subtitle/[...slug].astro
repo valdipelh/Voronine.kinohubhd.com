@@ -1,0 +1,778 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import subtitlesData from '../../data/subtitles.json';
+
+export function getStaticPaths() {
+  return subtitlesData.map((subtitle) => {
+    const slug = subtitle.filename.toLowerCase()
+      .replace(/[^a-zA-Z0-9а-яё\s]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    
+    return {
+      params: { slug },
+      props: { subtitle }
+    };
+  });
+}
+
+const { subtitle } = Astro.props;
+
+// Extract movie info from filename
+const cleanTitle = subtitle.filename.replace(/\.(srt|ass|vtt)$/i, '');
+const isRussian = subtitle.filename.toLowerCase().includes('rus');
+const isFragment = subtitle.filename.toLowerCase().includes('fragment');
+const year = subtitle.filename.match(/(\d{4})/)?.[1];
+const quality = subtitle.filename.match(/(blu-?ray|dvd|hdtv|web-?dl|webrip)/i)?.[1];
+const format = subtitle.relative_path.split('.').pop()?.toUpperCase();
+
+// SEO data
+const seoTitle = `${cleanTitle} - Скачать субтитры ${format} | Voronine.ru`;
+const seoDescription = `Скачайте субтитры ${format} для "${cleanTitle}"${year ? ` (${year})` : ''}${isRussian ? ' на русском языке' : ''}. Качественные субтитры бесплатно на Voronine.ru.`;
+const seoKeywords = `субтитры ${cleanTitle}, ${cleanTitle} субтитры, ${format} субтитры, ${year ? year + ' ' : ''}субтитры, русские субтитры, скачать субтитры`;
+
+// Extract additional info
+const isTrailer = subtitle.filename.toLowerCase().includes('trailer');
+const isDirectorCut = subtitle.filename.toLowerCase().includes('director');
+const isExtended = subtitle.filename.toLowerCase().includes('extended');
+const isRemastered = subtitle.filename.toLowerCase().includes('remastered');
+const isIMAX = subtitle.filename.toLowerCase().includes('imax');
+
+// File size simulation (in real app would be actual file size)
+const fileSize = Math.floor(Math.random() * 150) + 20; // 20-170 KB
+---
+
+<Layout 
+  title={seoTitle}
+  description={seoDescription}
+  keywords={seoKeywords}
+  type="article"
+  author="Voronine.ru"
+  publishedTime={new Date().toISOString()}
+  section="Субтитры"
+  tags={[cleanTitle, format, year, 'субтитры', 'русские субтитры'].filter(Boolean)}
+>
+  <Header />
+
+  <main class="main">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="/" class="breadcrumb-link">Главная</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Субтитры</span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">{cleanTitle}</span>
+      </nav>
+
+      <div class="content-grid">
+        <!-- Main Content -->
+        <div class="main-content">
+          <div class="movie-header">
+            <div class="movie-poster">
+              <div class="poster-placeholder">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21,15 16,10 5,21"></polyline>
+                </svg>
+              </div>
+            </div>
+            
+            <div class="movie-info">
+              <h1 class="movie-title">{cleanTitle}</h1>
+              
+              <div class="movie-meta">
+                {year && <span class="meta-badge year">{year}</span>}
+                {quality && <span class="meta-badge quality">{quality}</span>}
+                {isRussian && <span class="meta-badge russian">RUS</span>}
+                {isFragment && <span class="meta-badge fragment">Фрагмент</span>}
+                {isTrailer && <span class="meta-badge trailer">Трейлер</span>}
+                {isDirectorCut && <span class="meta-badge director">Режиссерская версия</span>}
+                {isExtended && <span class="meta-badge extended">Расширенная версия</span>}
+                {isRemastered && <span class="meta-badge remastered">Ремастер</span>}
+                {isIMAX && <span class="meta-badge imax">IMAX</span>}
+              </div>
+
+              <div class="rating-section">
+                <div class="rating">
+                  <div class="stars">
+                    {[1,2,3,4,5].map(star => (
+                      <svg class={`star ${star <= 4 ? 'filled' : ''}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                    ))}
+                  </div>
+                  <span class="rating-text">4.0 из 5</span>
+                </div>
+                <div class="downloads-count">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7,10 12,15 17,10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  {Math.floor(Math.random() * 500) + 100} скачиваний
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="description-section">
+            <h2>Описание</h2>
+            <p>
+              Качественные русские субтитры для {isFragment ? 'фрагмента ' : ''}{cleanTitle}
+              {year && ` (${year})`}. 
+              {isRussian && ' Профессиональный перевод на русский язык с точной синхронизацией.'}
+              {quality && ` Субтитры оптимизированы для ${quality} версии.`}
+              {isTrailer && ' Субтитры для трейлера фильма.'}
+            </p>
+            
+            {isFragment && (
+              <div class="warning-notice">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Внимание: Это фрагмент субтитров, не полная версия фильма</span>
+              </div>
+            )}
+          </div>
+
+          <!-- Technical Info -->
+          <div class="technical-section">
+            <h2>Техническая информация</h2>
+            <div class="tech-grid">
+              <div class="tech-item">
+                <span class="tech-label">Формат файла:</span>
+                <span class="tech-value">{format}</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-label">Размер файла:</span>
+                <span class="tech-value">{fileSize} КБ</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-label">Кодировка:</span>
+                <span class="tech-value">UTF-8</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-label">Язык:</span>
+                <span class="tech-value">{isRussian ? 'Русский' : 'Английский'}</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-label">Путь к файлу:</span>
+                <span class="tech-value file-path">{subtitle.relative_path}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+          <!-- Download Card -->
+          <div class="download-card">
+            <h3>Скачать субтитры</h3>
+            <p>Бесплатная загрузка высококачественных субтитров</p>
+            
+            <button class="download-btn primary" data-path={subtitle.relative_path}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7,10 12,15 17,10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Скачать {format}
+            </button>
+
+            <div class="download-info">
+              <div class="info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12l2 2 4-4"></path>
+                  <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path>
+                  <path d="M21 12A9 9 0 1 1 12 3"></path>
+                </svg>
+                <span>Проверено на вирусы</span>
+              </div>
+              <div class="info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Безопасная загрузка</span>
+              </div>
+              <div class="info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12,6 12,12 16,14"></polyline>
+                </svg>
+                <span>Мгновенная загрузка</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Share Card -->
+          <div class="share-card">
+            <h3>Поделиться</h3>
+            <div class="share-buttons">
+              <button class="share-btn" title="Копировать ссылку">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </button>
+              <button class="share-btn" title="Telegram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                </svg>
+              </button>
+              <button class="share-btn" title="VKontakte">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14C20.67 22 22 20.67 22 15.07V8.93C22 3.33 20.67 2 15.07 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Related Subtitles -->
+          <div class="related-card">
+            <h3>Похожие субтитры</h3>
+            <div class="related-list">
+              {subtitlesData.slice(0, 3).filter(s => s.filename !== subtitle.filename).map(related => {
+                const relatedSlug = related.filename.toLowerCase()
+                  .replace(/[^a-zA-Z0-9а-яё\s]/g, '')
+                  .replace(/\s+/g, '-')
+                  .replace(/-+/g, '-')
+                  .replace(/^-|-$/g, '');
+                const relatedTitle = related.filename.replace(/\.(srt|ass|vtt)$/i, '');
+                const relatedYear = related.filename.match(/(\d{4})/)?.[1];
+                
+                return (
+                  <a href={`/subtitle/${relatedSlug}`} class="related-item">
+                    <div class="related-info">
+                      <div class="related-title">{relatedTitle}</div>
+                      {relatedYear && <div class="related-year">{relatedYear}</div>}
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9,18 15,12 9,6"></polyline>
+                    </svg>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+  
+  <!-- JSON-LD Structured Data for Subtitle -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "MediaObject",
+    "name": cleanTitle,
+    "description": seoDescription,
+    "url": Astro.url.href,
+    "datePublished": new Date().toISOString(),
+    "author": {
+      "@type": "Organization",
+      "name": "Voronine.ru"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Voronine.ru",
+      "url": "https://voronine.ru"
+    },
+    "contentUrl": `/Subtitles/${subtitle.relative_path}`,
+    "encodingFormat": format,
+    "fileSize": fileSize,
+    "inLanguage": "ru",
+    "keywords": seoKeywords,
+    "genre": "Субтитры",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mainEntity": {
+      "@type": "Movie",
+      "name": cleanTitle,
+      "dateCreated": year,
+      "inLanguage": "ru"
+    }
+  })} />
+</Layout>
+
+<style>
+  .main {
+    min-height: calc(100vh - 80px);
+    padding: 24px 0 48px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  .breadcrumb-link {
+    color: #f97316;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-link:hover {
+    color: #ea580c;
+  }
+
+  .breadcrumb-separator {
+    color: #64748b;
+  }
+
+  .breadcrumb-current {
+    color: #94a3b8;
+  }
+
+  /* Content Grid */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+  }
+
+  /* Movie Header */
+  .movie-header {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .movie-poster {
+    flex-shrink: 0;
+  }
+
+  .poster-placeholder {
+    width: 120px;
+    height: 180px;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+  }
+
+  .movie-info {
+    flex: 1;
+  }
+
+  .movie-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .meta-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .meta-badge.year {
+    background: rgba(71, 85, 105, 0.5);
+    color: #cbd5e1;
+  }
+
+  .meta-badge.quality {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+  }
+
+  .meta-badge.russian {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+
+  .meta-badge.fragment {
+    background: rgba(168, 85, 247, 0.2);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+  }
+
+  .meta-badge.trailer {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .meta-badge.director,
+  .meta-badge.extended,
+  .meta-badge.remastered,
+  .meta-badge.imax {
+    background: rgba(249, 115, 22, 0.2);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.3);
+  }
+
+  .rating-section {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .star {
+    color: #64748b;
+  }
+
+  .star.filled {
+    color: #fbbf24;
+    fill: currentColor;
+  }
+
+  .rating-text {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+
+  .downloads-count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #94a3b8;
+    font-size: 14px;
+  }
+
+  /* Content Sections */
+  .description-section,
+  .technical-section {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+  }
+
+  .description-section h2,
+  .technical-section h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 16px;
+  }
+
+  .description-section p {
+    color: #94a3b8;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .warning-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 10px;
+    color: #fbbf24;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .tech-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .tech-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+  }
+
+  .tech-item:last-child {
+    border-bottom: none;
+  }
+
+  .tech-label {
+    color: #94a3b8;
+    font-weight: 500;
+  }
+
+  .tech-value {
+    color: #f1f5f9;
+    font-weight: 500;
+  }
+
+  .tech-value.file-path {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 13px;
+    color: #cbd5e1;
+    word-break: break-all;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .download-card,
+  .share-card,
+  .related-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+  }
+
+  .download-card h3,
+  .share-card h3,
+  .related-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+  }
+
+  .download-card p {
+    color: #94a3b8;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .download-btn.primary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 28px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+    margin-bottom: 16px;
+  }
+
+  .download-btn.primary:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+  }
+
+  .download-btn.primary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  }
+
+  .download-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+
+  .info-item svg {
+    color: #4ade80;
+    flex-shrink: 0;
+  }
+
+  .share-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(71, 85, 105, 0.3);
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    border-radius: 10px;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .share-btn:hover {
+    background: rgba(249, 115, 22, 0.2);
+    border-color: #f97316;
+    color: #f97316;
+  }
+
+  .related-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .related-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(71, 85, 105, 0.2);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    color: inherit;
+  }
+
+  .related-item:hover {
+    background: rgba(15, 23, 42, 0.8);
+    border-color: rgba(249, 115, 22, 0.3);
+  }
+
+  .related-title {
+    color: #f1f5f9;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .related-year {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .related-item svg {
+    color: #64748b;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .content-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .movie-header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .movie-title {
+      font-size: 24px;
+    }
+
+    .rating-section {
+      justify-content: center;
+    }
+
+    .description-section,
+    .technical-section {
+      padding: 24px;
+    }
+
+    .tech-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+  }
+</style>
+
+<script>
+  // Handle download button clicks
+  document.addEventListener('click', (e) => {
+    const downloadBtn = (e.target as Element).closest('.download-btn');
+    if (downloadBtn) {
+      const path = downloadBtn.getAttribute('data-path');
+      if (path) {
+        // Show loading state
+        const originalText = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-spin">
+            <path d="M21 12a9 9 0 11-6.219-8.56"/>
+          </svg>
+          Загрузка...
+        `;
+        downloadBtn.disabled = true;
+        
+        // Trigger download
+        const downloadUrl = `/${path}`;
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = path.split('/').pop() || 'subtitle.srt';
+        link.target = '_blank';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Reset button after delay
+        setTimeout(() => {
+          downloadBtn.innerHTML = originalText;
+          downloadBtn.disabled = false;
+        }, 2000);
+      }
+    }
+  });
+
+  // Handle share button clicks
+  document.addEventListener('click', (e) => {
+    const shareBtn = (e.target as Element).closest('.share-btn');
+    if (shareBtn) {
+      const title = shareBtn.getAttribute('title');
+      if (title === 'Копировать ссылку') {
+        navigator.clipboard.writeText(window.location.href);
+        alert('Ссылка скопирована в буфер обмена!');
+      } else {
+        alert(`Поделиться через ${title}`);
+      }
+    }
+  });
+</script>

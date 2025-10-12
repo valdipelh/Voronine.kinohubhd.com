@@ -1,0 +1,117 @@
+---
+---
+
+<div class="search-container">
+  <div class="search-wrapper">
+    <div class="search-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+    </div>
+    <input
+      type="text"
+      id="search"
+      placeholder="Поиск по названию фильма или сериала..."
+      class="search-input"
+    />
+    <div class="search-count">
+      <span id="results-count">Найдено: <strong id="count-number">0</strong> субтитров</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .search-container {
+    width: 100%;
+    margin-bottom: 32px;
+  }
+
+  .search-wrapper {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    z-index: 2;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 16px 16px 16px 52px;
+    background: rgba(30, 41, 59, 0.8);
+    border: 2px solid rgba(71, 85, 105, 0.5);
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-size: 16px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: #f97316;
+    background: rgba(30, 41, 59, 0.95);
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
+  }
+
+  .search-input::placeholder {
+    color: #64748b;
+  }
+
+  .search-count {
+    text-align: center;
+    margin-top: 12px;
+    color: #94a3b8;
+    font-size: 14px;
+  }
+
+  .search-count strong {
+    color: #f97316;
+  }
+
+  @media (max-width: 768px) {
+    .search-input {
+      font-size: 16px; /* Prevent zoom on iOS */
+      padding: 14px 14px 14px 48px;
+    }
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById('search') as HTMLInputElement;
+  const countElement = document.getElementById('count-number') as HTMLElement;
+  
+  function updateSearch() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const subtitleCards = document.querySelectorAll('.subtitle-card');
+    let visibleCount = 0;
+
+    subtitleCards.forEach((card) => {
+      const filename = card.querySelector('.subtitle-title')?.textContent?.toLowerCase() || '';
+      if (filename.includes(searchTerm)) {
+        (card as HTMLElement).style.display = 'block';
+        visibleCount++;
+      } else {
+        (card as HTMLElement).style.display = 'none';
+      }
+    });
+
+    countElement.textContent = visibleCount.toString();
+  }
+
+  // Initialize count on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    const totalCards = document.querySelectorAll('.subtitle-card').length;
+    countElement.textContent = totalCards.toString();
+  });
+
+  searchInput.addEventListener('input', updateSearch);
+</script>

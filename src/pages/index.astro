@@ -1,0 +1,224 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import SearchBar from '../components/SearchBar.astro';
+import Stats from '../components/Stats.astro';
+import SubtitleCard from '../components/SubtitleCard.astro';
+import Footer from '../components/Footer.astro';
+import subtitlesData from '../data/subtitles.json';
+---
+
+<Layout 
+  title="Voronine.ru - Репозиторий субтитров для фильмов и сериалов"
+  description="Найдите и скачайте качественные русские субтитры для популярных фильмов и сериалов. Большая коллекция субтитров в формате SRT с удобным поиском."
+  keywords="субтитры, фильмы, сериалы, русские субтитры, скачать субтитры, srt, субтитры онлайн, субтитры бесплатно"
+  type="website"
+>
+  <Header />
+
+  <main class="main">
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Найдите идеальные субтитры
+            <span class="gradient-text">для ваших фильмов</span>
+          </h1>
+          <p class="hero-description">
+            Качественные русские субтитры для популярных фильмов и сериалов. 
+            Быстрый поиск, удобная загрузка и постоянные обновления коллекции.
+          </p>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <Stats />
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <SearchBar />
+      </section>
+
+      <!-- Subtitles Grid -->
+      <section class="subtitles-section">
+        <div class="section-header">
+          <h2 class="section-title">Доступные субтитры</h2>
+          <p class="section-description">
+            Полная коллекция субтитров с возможностью поиска и мгновенной загрузки
+          </p>
+        </div>
+
+        <div class="subtitles-grid">
+          {subtitlesData.map((subtitle) => (
+            <SubtitleCard
+              filename={subtitle.filename}
+              relativePath={subtitle.relative_path}
+            />
+          ))}
+        </div>
+
+        <div class="load-more">
+          <button class="load-more-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+            Загрузить больше
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    min-height: calc(100vh - 80px);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    padding: 60px 0 80px;
+  }
+
+  .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-title {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #f1f5f9;
+    margin-bottom: 24px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-description {
+    font-size: 18px;
+    color: #94a3b8;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Search Section */
+  .search-section {
+    margin-bottom: 48px;
+  }
+
+  /* Subtitles Section */
+  .subtitles-section {
+    padding-bottom: 48px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+  }
+
+  .section-description {
+    font-size: 16px;
+    color: #94a3b8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .subtitles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .load-more {
+    text-align: center;
+  }
+
+  .load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+  }
+
+  .load-more-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+  }
+
+  .load-more-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: 40px 0 60px;
+    }
+
+    .hero-description {
+      font-size: 16px;
+    }
+
+    .subtitles-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .section-title {
+      font-size: 28px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .subtitles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Load more functionality
+  document.addEventListener('DOMContentLoaded', () => {
+    const loadMoreBtn = document.querySelector('.load-more-btn');
+    
+    loadMoreBtn?.addEventListener('click', () => {
+      // In a real application, this would load more data
+      alert('Загрузка дополнительных субтитров...');
+    });
+  });
+</script>

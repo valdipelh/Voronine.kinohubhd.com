@@ -1,0 +1,395 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Контакты - Voronine.ru | Свяжитесь с нами"
+  description="Свяжитесь с командой Voronine.ru для сотрудничества, поддержки или предложений. Мы всегда рады обратной связи от пользователей."
+  keywords="контакты, связь, поддержка, сотрудничество, voronine"
+  type="website"
+>
+  <Header />
+
+  <main class="main">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title">Контакты</h1>
+        <p class="page-subtitle">Свяжитесь с нами для сотрудничества или поддержки</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-info">
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <h3>Электронная почта</h3>
+            <p>Для общих вопросов и предложений</p>
+            <a href="mailto:info@voronine.ru" class="contact-link">info@voronine.ru</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+              </svg>
+            </div>
+            <h3>Telegram</h3>
+            <p>Быстрая связь и новости проекта</p>
+            <a href="https://t.me/voronine_ru" class="contact-link">@voronine_ru</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14C20.67 22 22 20.67 22 15.07V8.93C22 3.33 20.67 2 15.07 2zM18.06 16.78c-.46.46-1.21.71-2.25.71h-1.51c-.73 0-.97-.47-1.4-1.08-.33-.46-.63-.76-1.05-.76-.59 0-.72.28-.72 1.11 0 .41-.19.73-.67.73H9.69c-1.24 0-2.34-.76-3.11-2.15-.97-1.76-1.77-4.54-1.75-4.64.07-.33.47-.5.92-.5h1.8c.41 0 .56.25.64.53.19.71.51 1.36.8 1.9.18.34.32.5.44.5.19 0 .29-.16.29-.62v-2.35c-.06-.81-.46-1.01-.46-1.34 0-.15.12-.29.31-.29h2.78c.34 0 .46.19.46.53v3.18c0 .34.15.46.25.46.19 0 .35-.12.7-.47 1.07-1.07 1.84-2.74 1.84-2.74.11-.26.29-.5.70-.5h1.8c.54 0 .66.27.54.64-.18.55-.83 1.67-1.72 2.82-.18.24-.25.36 0 .64.18.21.79.77 1.21 1.31.79.99.98 1.69.26 1.69z"/>
+              </svg>
+            </div>
+            <h3>ВКонтакте</h3>
+            <p>Сообщество и обсуждения</p>
+            <a href="https://vk.com/voronine_ru" class="contact-link">vk.com/voronine_ru</a>
+          </div>
+        </div>
+
+        <div class="contact-form-section">
+          <div class="form-card">
+            <h2>Напишите нам</h2>
+            <p class="form-description">
+              Есть вопросы, предложения или хотите поделиться субтитрами? 
+              Мы всегда рады обратной связи от нашего сообщества.
+            </p>
+
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="name">Имя</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Тема</label>
+                <select id="subject" name="subject" required>
+                  <option value="">Выберите тему</option>
+                  <option value="general">Общие вопросы</option>
+                  <option value="subtitles">Предложить субтитры</option>
+                  <option value="bug">Сообщить об ошибке</option>
+                  <option value="cooperation">Сотрудничество</option>
+                  <option value="other">Другое</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Сообщение</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22,2 15,22 11,13 2,9 22,2"></polygon>
+                </svg>
+                Отправить сообщение
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-section">
+        <h2 class="section-title">Часто задаваемые вопросы</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Как скачать субтитры?</h3>
+            <p>
+              Найдите нужный фильм через поиск, нажмите кнопку "Скачать" на карточке субтитров. 
+              Файл автоматически загрузится на ваше устройство.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Можно ли добавить свои субтитры?</h3>
+            <p>
+              Да! Мы приветствуем вклад сообщества. Свяжитесь с нами через форму обратной связи 
+              или Telegram, и мы обсудим добавление ваших субтитров.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Все субтитры бесплатные?</h3>
+            <p>
+              Абсолютно все субтитры на Voronine.ru предоставляются бесплатно. 
+              Мы верим в открытый доступ к качественным переводам.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Как сообщить об ошибке?</h3>
+            <p>
+              Если вы нашли ошибку в субтитрах или на сайте, напишите нам через форму обратной связи 
+              или любой из указанных контактов. Мы быстро исправим проблему.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    min-height: calc(100vh - 80px);
+    padding: 40px 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .page-title {
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 16px;
+  }
+
+  .page-subtitle {
+    font-size: 18px;
+    color: #94a3b8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 80px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .contact-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .contact-card:hover {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(249, 115, 22, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: rgba(249, 115, 22, 0.2);
+    border-radius: 12px;
+    color: #f97316;
+    margin-bottom: 20px;
+  }
+
+  .contact-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 8px;
+  }
+
+  .contact-card p {
+    color: #94a3b8;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .contact-link {
+    color: #f97316;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .contact-link:hover {
+    color: #ea580c;
+  }
+
+  .form-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-card h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+  }
+
+  .form-description {
+    color: #94a3b8;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    color: #f1f5f9;
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 16px;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    border-radius: 8px;
+    color: #e2e8f0;
+    font-size: 16px;
+    transition: all 0.2s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #f97316;
+    background: rgba(15, 23, 42, 0.8);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .submit-btn:hover {
+    background: linear-gradient(135deg, #ea580c, #dc2626);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+  }
+
+  .faq-section {
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 40px;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    text-align: left;
+  }
+
+  .faq-item {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    border-radius: 12px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+  }
+
+  .faq-item h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+  }
+
+  .faq-item p {
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .contacts-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .contact-card,
+    .form-card {
+      padding: 24px;
+    }
+
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // В реальном приложении здесь была бы отправка формы
+    alert('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.');
+    
+    // Очистка формы
+    (this as HTMLFormElement).reset();
+  });
+</script>
